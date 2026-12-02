@@ -1,102 +1,138 @@
 
 <?php
 session_start();
+
+if (isset($_SESSION['user_id'])) {
+    header("Location: dashboard.php");
+    exit;
+}
 ?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>STOCK GUDANG HSE</title>
+
 <style>
-*{box-sizing:border-box}
-body{
-    margin:0;
-    font-family:Arial,sans-serif;
-    background:#f1f4f8;
-    color:#243247;
+* {
+    box-sizing: border-box;
 }
-.header{
-    background:#b90016;
-    color:white;
-    padding:25px 20px;
-    text-align:center;
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f3f5;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
 }
-.header h1{margin:0;font-size:25px}
-.header p{margin:8px 0 0;font-size:13px}
-.container{
-    max-width:950px;
-    margin:25px auto;
-    padding:15px;
+
+.login {
+    background: white;
+    width: 100%;
+    max-width: 400px;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px #0001;
 }
-.card{
-    background:white;
-    padding:25px;
-    border-radius:12px;
-    box-shadow:0 3px 12px #00000012;
+
+.logo {
+    background: #c40000;
+    color: white;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    font-weight: bold;
+    font-size: 22px;
 }
-.menu{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-    gap:15px;
-    margin-top:20px;
+
+h2 {
+    text-align: center;
+    color: #c40000;
+    margin-bottom: 5px;
 }
-.item{
-    background:#fff4f4;
-    border:1px solid #f0d1d5;
-    padding:22px;
-    border-radius:10px;
-    text-align:center;
+
+.sub {
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 28px;
 }
-.item h3{color:#b90016;margin:5px}
-.item p{font-size:13px;color:#667}
-.footer{
-    text-align:center;
-    padding:20px;
-    font-size:12px;
-    color:#777;
+
+label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px;
+    border: 0;
+    border-radius: 8px;
+    background: #c40000;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.footer {
+    text-align: center;
+    color: #999;
+    font-size: 11px;
+    margin-top: 25px;
 }
 </style>
 </head>
+
 <body>
 
-<div class="header">
-    <h1>STOCK GUDANG HSE</h1>
-    <p>PT MAYORA INDAH Tbk | JAYANTI 1</p>
-    <p>HEALTH, SAFETY & ENVIRONMENT</p>
-</div>
+<div class="login">
 
-<div class="container">
-    <div class="card">
-        <h2>Dashboard Gudang HSE</h2>
-        <p>Selamat datang di sistem pengelolaan stok APD dan perlengkapan HSE.</p>
+    <div class="logo">HSE</div>
 
-        <div class="menu">
-            <div class="item">
-                <h3>STOK MASUK</h3>
-                <p>Pencatatan barang masuk gudang</p>
-            </div>
+    <h2>STOCK GUDANG HSE</h2>
 
-            <div class="item">
-                <h3>STOK KELUAR</h3>
-                <p>Pencatatan pengambilan barang</p>
-            </div>
-
-            <div class="item">
-                <h3>DATA BARANG</h3>
-                <p>Daftar APD dan perlengkapan HSE</p>
-            </div>
-
-            <div class="item">
-                <h3>LAPORAN</h3>
-                <p>Informasi stok dan riwayat transaksi</p>
-            </div>
-        </div>
+    <div class="sub">
+        Sistem Informasi Persediaan APD
     </div>
-</div>
 
-<div class="footer">
-    STOCK GUDANG HSE © 2026 | MAYORA JAYANTI 1
+    <form action="login.php" method="POST">
+
+        <label>Username</label>
+        <input type="text" name="username"
+        placeholder="Masukkan username" required>
+
+        <label>Password</label>
+        <input type="password" name="password"
+        placeholder="Masukkan password" required>
+
+        <button type="submit">MASUK SISTEM</button>
+
+    </form>
+
+    <div class="footer">
+        PT MAYORA INDAH Tbk<br>
+        HSE MANAGEMENT SYSTEM
+    </div>
+
 </div>
 
 </body>
